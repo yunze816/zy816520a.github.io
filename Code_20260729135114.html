@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云泽 · 权威认证平台</title>
+<style>
+  /* ========== 全局重置 ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    min-height: 100vh;
+    background: #0a0a0a;
+    font-family: "PingFang SC", "Microsoft YaHei", "SimHei", system-ui, sans-serif;
+    color: #e8e8e8;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ========== 滚动条 ========== */
+  ::-webkit-scrollbar { width: 6px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.25); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.4); }
+
+  /* ========== 顶部权威标识条 ========== */
+  .header-bar {
+    width: 100%;
+    padding: 12px 0;
+    background: linear-gradient(180deg, #6b0000 0%, #3a0000 100%);
+    border-bottom: 2px solid #ffd700;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 2px 20px rgba(139,0,0,0.4);
+  }
+  .header-bar::after {
+    content: "";
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 10%, #ffd700 50%, transparent 90%);
+    opacity: 0.6;
+  }
+  .seal-line {
+    font-size: 10px;
+    color: rgba(255, 215, 0, 0.75);
+    letter-spacing: 6px;
+    margin-bottom: 3px;
+  }
+  .seal-main {
+    font-size: 14px;
+    color: #ffd700;
+    letter-spacing: 10px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+  }
+
+  /* ========== 导航栏 ========== */
+  .nav-bar {
+    width: 100%;
+    background: rgba(12, 12, 12, 0.97);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+    padding: 0 16px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 5vw, 48px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-bar a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    padding: 4px 2px;
+    position: relative;
+  }
+  .nav-bar a:hover { color: #ffd700; }
+  .nav-bar a.active {
+    color: #ffd700;
+    font-weight: 600;
+  }
+  .nav-bar a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+  }
+
+  /* ========== 主舞台 ========== */
+  .main-stage {
+    position: relative;
+    width: 100%;
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 16px 40px;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 40%, rgba(139,0,0,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 50% 50%, rgba(255,215,0,0.05) 0%, transparent 60%),
+      #080808;
+    overflow: hidden;
+  }
+  /* 背景粒子光点 */
+  .main-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,215,0,0.15) 50%, transparent 50%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.08) 50%, transparent 50%),
+      radial-gradient(1px 1px at 50% 30%, rgba(255,215,0,0.1) 50%, transparent 50%),
+      radial-gradient(1px 1px at 70% 70%, rgba(255,255,255,0.06) 50%, transparent 50%),
+      radial-gradient(1px 1px at 90% 40%, rgba(255,215,0,0.12) 50%, transparent 50%),
+      radial-gradient(1px 1px at 20% 80%, rgba(255,255,255,0.05) 50%, transparent 50%),
+      radial-gradient(1px 1px at 80% 15%, rgba(255,215,0,0.08) 50%, transparent 50%);
+    pointer-events: none;
+  }
+  /* 网格线 */
+  .main-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+
+  .stage-label {
+    font-size: 11px;
+    color: rgba(255,215,0,0.55);
+    letter-spacing: 8px;
+    margin-bottom: 24px;
+    z-index: 1;
+  }
+
+  /* ========== 品牌徽章 ========== */
+  
+  
+  
+    50% {
+      transform: translateY(-5px);
+      filter: drop-shadow(0 0 28px rgba(255,215,0,0.45)) drop-shadow(0 0 70px rgba(0,40,180,0.2));
+    }
+  }
+
+  /* ========== 核心大字「云泽牛逼」 ========== */
+  .hero-title {
+    font-size: clamp(42px, 11vw, 110px);
+    font-weight: 900;
+    letter-spacing: 18px;
+    line-height: 1.3;
+    z-index: 1;
+    text-align: center;
+    padding-left: 18px;
+    background: linear-gradient(180deg, #fff5c0 0%, #ffd700 30%, #d4a017 55%, #ffd700 80%, #b8860b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.3)) drop-shadow(0 0 50px rgba(255, 215, 0, 0.12));
+    animation: titleGlow 4s ease-in-out infinite;
+  }
+  @keyframes titleGlow {
+    0%, 100% {
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.3)) drop-shadow(0 0 50px rgba(255, 215, 0, 0.12));
+    }
+    50% {
+      filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.5)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.2));
+    }
+  }
+
+  /* 副标题 */
+  .hero-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 14px;
+    margin-top: 20px;
+    z-index: 1;
+    text-transform: uppercase;
+    padding-left: 14px;
+  }
+
+
+  /* 网址显示 */
+  .site-url {
+    font-size: 13px;
+    color: rgba(255, 215, 0, 0.6);
+    letter-spacing: 1px;
+    margin-top: 6px;
+    margin-bottom: 4px;
+    text-align: center;
+    z-index: 1;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .site-url a {
+    color: rgba(255, 215, 0, 0.8);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 215, 0, 0.3);
+    transition: all 0.3s;
+  }
+  .site-url a:hover {
+    color: #ffd700;
+    border-bottom-color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  }
+  .site-url .url-status {
+    font-size: 11px;
+    color: rgba(0, 200, 80, 0.7);
+    letter-spacing: 1px;
+  }
+
+  /* 测试版本小字 */
+  .test-version {
+    font-size: 10.5px;
+    color: rgba(255, 180, 0, 0.35);
+    letter-spacing: 5px;
+    margin-top: 10px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  /* 两侧装饰线 */
+  .side-line {
+    position: absolute;
+    top: 50%;
+    width: clamp(40px, 8vw, 80px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), transparent);
+    z-index: 1;
+  }
+  .side-line.left { left: 5%; }
+  .side-line.right { right: 5%; }
+
+  /* ========== 信息条 ========== */
+  .info-bar {
+    width: 100%;
+    background: rgba(139, 0, 0, 0.12);
+    border-top: 1px solid rgba(255,215,0,0.12);
+    border-bottom: 1px solid rgba(255,215,0,0.12);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1.5px;
+  }
+  .info-item .icon {
+    width: 7px; height: 7px;
+    background: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #ffd700;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 5px #ffd700; }
+    50% { opacity: 0.5; box-shadow: 0 0 2px #ffd700; }
+  }
+
+  /* ========== 内容框架区 ========== */
+  .content-frame {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 16px;
+  }
+
+  .section-block {
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,215,0,0.1);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.015);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .section-block:hover { border-color: rgba(255,215,0,0.18); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: linear-gradient(90deg, rgba(139,0,0,0.15) 0%, rgba(139,0,0,0.05) 100%);
+    border-bottom: 1px solid rgba(255,215,0,0.08);
+  }
+  .section-header .num {
+    width: 26px; height: 26px;
+    border: 1.5px solid #ffd700;
+    color: #ffd700;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .section-header .title {
+    font-size: 15px;
+    color: #fff;
+    letter-spacing: 3px;
+    font-weight: 600;
+  }
+  .section-header .tag {
+    margin-left: auto;
+    font-size: 10px;
+    color: rgba(255,215,0,0.65);
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border: 1px solid rgba(255,215,0,0.25);
+    border-radius: 3px;
+  }
+
+  .section-body {
+    padding: 18px 20px;
+  }
+
+  /* ========== 公告栏：横向紧凑 ========== */
+  .notice-horizontal {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-item-h {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: rgba(139, 0, 0, 0.08);
+    border: 1px solid rgba(255,215,0,0.08);
+    border-radius: 4px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .notice-item-h:hover {
+    border-color: rgba(255,215,0,0.22);
+    background: rgba(255,215,0,0.03);
+  }
+  .n-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .n-badge.hot { background: #8b0000; color: #ffd700; border: 1px solid rgba(255,215,0,0.3); }
+  .n-badge.new { background: rgba(0,100,0,0.5); color: #00ff88; }
+  .n-badge.update { background: rgba(0,50,150,0.5); color: #5ba3ff; }
+  .n-text { font-size: 12px; color: rgba(255,255,255,0.78); }
+  .n-text .hl { color: #ffd700; font-weight: 600; }
+  .n-date { font-size: 10.5px; color: rgba(255,255,255,0.28); font-family: "Courier New", monospace; flex-shrink: 0; }
+
+  /* ========== 数据展示 ========== */
+  .data-horizontal {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .data-card-h {
+    flex: 1;
+    min-width: 110px;
+    padding: 12px 14px;
+    background: rgba(139, 0, 0, 0.06);
+    border: 1px solid rgba(255,215,0,0.08);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .data-card-h::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.45), transparent);
+  }
+  .data-card-h:hover {
+    border-color: rgba(255,215,0,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255,215,0,0.06);
+  }
+  .data-card-h .d-icon { font-size: 18px; flex-shrink: 0; }
+  .data-card-h .d-info { display: flex; flex-direction: column; gap: 1px; }
+  .data-card-h .d-value {
+    font-size: 17px; font-weight: 800; color: #ffd700;
+    font-family: "Courier New", monospace; line-height: 1.15;
+  }
+  .data-card-h .d-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+
+  /* 警告横幅 */
+  .warning-banner {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 9px 14px;
+    background: linear-gradient(135deg, rgba(139,0,0,0.25) 0%, rgba(50,0,0,0.45) 100%);
+    border: 1px solid rgba(255, 50, 50, 0.3);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .warn-icon { font-size: 16px; flex-shrink: 0; animation: warnBlink 2s ease-in-out infinite; }
+  @keyframes warnBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .warn-text { flex: 1; }
+  .warn-title { font-size: 12.5px; color: #ff4444; font-weight: 700; letter-spacing: 1.5px; }
+  .warn-desc { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+  .warn-stamp {
+    flex-shrink: 0; padding: 3px 9px;
+    border: 1.5px solid #ff4444; color: #ff4444;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px;
+    border-radius: 2px; transform: rotate(-5deg);
+  }
+
+  /* 软件横向滚动条 */
+  .soft-scroll {
+    width: 100%;
+    margin-top: 12px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .soft-chip {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,215,0,0.08);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+  }
+  .soft-chip .sc-name { color: #fff; font-weight: 600; }
+  .soft-chip .sc-tag {
+    font-size: 8.5px; color: #ffd700;
+    border: 1px solid rgba(255,215,0,0.3); padding: 0 3px; border-radius: 2px;
+  }
+  .soft-chip .sc-ver { font-family: "Courier New", monospace; color: rgba(255,215,0,0.55); font-size: 10.5px; }
+  .soft-chip .sc-lock { color: #00cc66; font-size: 10px; }
+
+  /* ========== 档案记录：联系方式 ========== */
+  .contact-horizontal {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .contact-main-h {
+    width: 100%;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(139,0,0,0.1) 0%, rgba(0,0,0,0.2) 50%, rgba(139,0,0,0.06) 100%);
+    border: 1px solid rgba(255,215,0,0.12);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-main-h::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+  }
+  .cm-emoji { font-size: 24px; flex-shrink: 0; }
+  .cm-info { flex: 1; }
+  .cm-label { font-size: 10px; color: rgba(255,215,0,0.55); letter-spacing: 1.5px; margin-bottom: 1px; }
+  .cm-value { font-size: 15px; color: #ffd700; font-weight: 700; letter-spacing: 0.5px; word-break: break-all; }
+  .cm-value a { color: #ffd700; text-decoration: none; border-bottom: 1px dashed rgba(255,215,0,0.3); }
+  .cm-value a:hover { border-bottom-color: #ffd700; }
+  .cm-tag {
+    flex-shrink: 0; padding: 3px 9px;
+    background: rgba(0,200,100,0.08); border: 1px solid rgba(0,200,100,0.25);
+    color: #4ddb88; font-size: 10px; font-weight: 600; letter-spacing: 1px; border-radius: 3px;
+  }
+
+  .contact-chips { width: 100%; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .contact-chip {
+    padding: 7px 12px;
+    background: rgba(255,255,255,0.015);
+    border: 1px solid rgba(255,215,0,0.06);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.65);
+    transition: all 0.2s;
+  }
+  .contact-chip:hover { border-color: rgba(255,215,0,0.18); background: rgba(255,215,0,0.02); }
+  .cc-emoji { font-size: 14px; flex-shrink: 0; }
+  .cc-label { color: rgba(255,255,255,0.3); font-size: 10px; }
+  .cc-val { color: #fff; font-size: 11.5px; }
+  .cc-val.gold { color: #ffd700; font-weight: 600; }
+
+  /* ========== 云服务器区块 ========== */
+  .server-grid {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .server-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px;
+    background: linear-gradient(145deg, rgba(20,20,40,0.6) 0%, rgba(10,10,25,0.8) 100%);
+    border: 1px solid rgba(90,130,255,0.15);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .server-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(90,130,255,0.6), transparent);
+  }
+  .server-card:hover {
+    border-color: rgba(90,130,255,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(90,130,255,0.08);
+  }
+  .server-card .sc-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .server-card .sc-icon {
+    width: 40px; height: 40px;
+    background: rgba(90,130,255,0.1);
+    border: 1px solid rgba(90,130,255,0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .server-card .sc-name {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .server-card .sc-status {
+    font-size: 10px;
+    color: #00cc66;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .server-card .sc-status .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: #00cc66;
+    border-radius: 50%;
+    margin-right: 4px;
+    box-shadow: 0 0 4px #00cc66;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .server-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .server-specs .spec-item {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .server-specs .spec-item .spec-val {
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    font-family: "Courier New", monospace;
+  }
+  .server-card .sc-ip {
+    margin-top: 10px;
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px;
+    font-size: 11px;
+    color: rgba(90,180,255,0.8);
+    font-family: "Courier New", monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ========== 扩展模块：上传通道 ========== */
+  .upload-area {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(139,0,0,0.08) 0%, rgba(0,0,0,0.2) 100%);
+    border: 1px dashed rgba(255,215,0,0.2);
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .upload-area:hover { border-color: rgba(255,215,0,0.35); background: rgba(255,215,0,0.02); }
+  .upload-icon { font-size: 32px; margin-bottom: 8px; }
+  .upload-title { font-size: 14px; color: #ffd700; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; }
+  .upload-desc { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 14px; }
+  .upload-btn {
+    display: inline-block;
+    padding: 10px 28px;
+    background: linear-gradient(135deg, #8b0000 0%, #5a0000 100%);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .upload-btn:hover {
+    background: linear-gradient(135deg, #aa0000 0%, #6b0000 100%);
+    box-shadow: 0 0 20px rgba(255,215,0,0.2);
+  }
+
+  /* ========== 底部 ========== */
+  .footer {
+    width: 100%;
+    background: #080808;
+    border-top: 2px solid #5a0000;
+    padding: 32px 16px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 10px;
+    color: rgba(255,215,0,0.4);
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.3);
+    font-size: 11.5px;
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #ffd700; }
+  .footer-copy { font-size: 10.5px; color: rgba(255,255,255,0.18); letter-spacing: 1.5px; }
+
+  /* ========== 四角装饰 ========== */
+  .corner-mark {
+    position: fixed;
+    width: 36px; height: 36px;
+    border-color: rgba(255,215,0,0.3);
+    border-style: solid;
+    border-width: 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .corner-mark.tl { top: 56px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
+  .corner-mark.tr { top: 56px; right: 10px; border-top-width: 2px; border-right-width: 2px; }
+  .corner-mark.bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-mark.br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  /* ========== 移动端适配 ========== */
+  @media (max-width: 640px) {
+    .nav-bar { gap: 14px; padding: 0 10px; }
+    .nav-bar a { font-size: 11.5px; letter-spacing: 1.5px; }
+    .info-bar { gap: 12px; padding: 10px 12px; }
+    .info-item { font-size: 10.5px; }
+    .hero-title { letter-spacing: 12px; padding-left: 12px; }
+    .hero-sub { letter-spacing: 8px; font-size: 11px; }
+    .section-header { padding: 12px 14px; gap: 8px; }
+    .section-header .title { font-size: 14px; }
+    .section-body { padding: 14px; }
+    .data-card-h { min-width: 100px; padding: 10px 12px; }
+    .data-card-h .d-value { font-size: 15px; }
+    .server-card { min-width: 100%; }
+    .server-specs { grid-template-columns: 1fr 1fr; }
+    .corner-mark { width: 24px; height: 24px; }
+    .corner-mark.tl, .corner-mark.tr { top: 52px; }
+  }
+
+  /* ========== 弹窗 Modal ========== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-box {
+    width: 100%;
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #0d0d0d;
+    border: 1.5px solid rgba(255,215,0,0.25);
+    border-radius: 10px;
+    box-shadow: 0 0 60px rgba(255,215,0,0.1), 0 0 120px rgba(139,0,0,0.15);
+    animation: modalUp 0.3s ease;
+  }
+  @keyframes modalUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-box::-webkit-scrollbar { width: 5px; }
+  .modal-box::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 3px; }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: linear-gradient(90deg, rgba(139,0,0,0.25) 0%, rgba(139,0,0,0.08) 100%);
+    border-bottom: 1px solid rgba(255,215,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .modal-header .m-title {
+    font-size: 16px;
+    color: #ffd700;
+    letter-spacing: 4px;
+    font-weight: 700;
+  }
+  .modal-header .m-close {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.6);
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-header .m-close:hover { border-color: #ffd700; color: #ffd700; background: rgba(255,215,0,0.08); }
+
+  .modal-body { padding: 24px; }
+  .modal-body .m-section { margin-bottom: 22px; }
+  .modal-body .m-section h3 {
+    font-size: 14px; color: #fff; letter-spacing: 2px;
+    margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,215,0,0.08);
+  }
+  .modal-body .m-section p {
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    line-height: 1.8; margin-bottom: 8px;
+  }
+  .modal-body .hl { color: #ffd700; font-weight: 600; }
+  .modal-body .warn { color: #ff6666; font-weight: 600; }
+
+  .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .m-card {
+    padding: 12px 14px;
+    background: rgba(139,0,0,0.06);
+    border: 1px solid rgba(255,215,0,0.08);
+    border-radius: 5px;
+  }
+  .m-card .ml { font-size: 11px; color: rgba(255,215,0,0.5); margin-bottom: 2px; }
+  .m-card .mv { font-size: 13px; color: #fff; font-weight: 600; word-break: break-all; }
+  .m-card .mv.g { color: #ffd700; }
+
+  @media (max-width: 640px) {
+    .m-grid { grid-template-columns: 1fr; }
+    .modal-header { padding: 14px 16px; }
+    .modal-body { padding: 16px; }
+  }
+
+  /* ========== 入场动画 ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .main-stage > * { animation: fadeUp 0.8s ease-out backwards; }
+  .main-stage > *:nth-child(1) { animation-delay: 0.1s; }
+  .main-stage > *:nth-child(2) { animation-delay: 0.25s; }
+  .main-stage > *:nth-child(3) { animation-delay: 0.4s; }
+  .main-stage > *:nth-child(4) { animation-delay: 0.55s; }
+  .main-stage > *:nth-child(5) { animation-delay: 0.7s; }
+  .main-stage > *:nth-child(6) { animation-delay: 0.85s; }
+  .main-stage > *:nth-child(7) { animation-delay: 1s; }
+</style>
+</head>
+<body>
+
+<!-- 四角装饰 -->
+<div class="corner-mark tl"></div>
+<div class="corner-mark tr"></div>
+<div class="corner-mark bl"></div>
+<div class="corner-mark br"></div>
+
+<!-- 顶部权威标识 -->
+<div class="header-bar">
+  <div class="seal-line">★ ★ ★</div>
+  <div class="seal-main">权 威 认 证 · 官 方 平 台</div>
+</div>
+
+<!-- 导航栏 -->
+<nav class="nav-bar">
+  <a href="#top" class="active">首页</a>
+  <a href="#notice">公告</a>
+  <a href="#data">数据</a>
+  <a href="#archive">档案</a>
+  <a href="#server">服务器</a>
+  <a href="#contact">联络</a>
+</nav>
+
+<!-- 主舞台 -->
+<section class="main-stage" id="top">
+  <div class="side-line left"></div>
+  <div class="side-line right"></div>
+
+  <div class="stage-label">▎ 核心认证标识 ▎</div>
+
+  
+
+  <div class="site-url"><a href="https://zy816520a.github.io" target="_blank">🔗 zy816520a.github.io</a><span class="url-status">● 在线 · HTTPS 加密</span></div>
+  <h1 class="hero-title">云泽牛逼</h1>
+  <div class="hero-sub">CLOUD ZE NIUBI · CERTIFIED</div>
+  <div class="test-version">⚠ 测试版本 ⚠</div>
+</section>
+
+<!-- 信息条 -->
+<div class="info-bar">
+  <div class="info-item"><span class="icon"></span> 认证状态：已通过</div>
+  <div class="info-item"><span class="icon"></span> 安全等级：最高</div>
+  <div class="info-item"><span class="icon"></span> 数据加密：TLS 1.3</div>
+  <div class="info-item"><span class="icon"></span> 运行环境：正常</div>
+</div>
+
+<!-- 内容框架区 -->
+<main class="content-frame">
+
+  <!-- 壹 · 公告栏 -->
+  <section class="section-block" id="notice">
+    <header class="section-header">
+      <div class="num">壹</div>
+      <div class="title">公告栏</div>
+      <div class="tag">已发布</div>
+    </header>
+    <div class="section-body">
+      <div class="notice-horizontal">
+        <div class="notice-item-h">
+          <span class="n-badge hot">重磅</span>
+          <span class="n-text">「<span class="hl">云泽测试引擎 v3.0</span>」发布</span>
+          <span class="n-date">07-28</span>
+        </div>
+        <div class="notice-item-h">
+          <span class="n-badge new">最新</span>
+          <span class="n-text"><span class="hl">云泽压力测试模块</span>上线</span>
+          <span class="n-date">07-26</span>
+        </div>
+        <div class="notice-item-h">
+          <span class="n-badge update">更新</span>
+          <span class="n-text"><span class="hl">云泽安全检测套件</span> v2.1</span>
+          <span class="n-date">07-24</span>
+        </div>
+        <div class="notice-item-h">
+          <span class="n-badge hot">独家</span>
+          <span class="n-text"><span class="hl">云泽 AI 智能诊断</span>内测开启</span>
+          <span class="n-date">07-22</span>
+        </div>
+        <div class="notice-item-h">
+          <span class="n-badge new">通知</span>
+          <span class="n-text">全节点部署完成，响应+300%</span>
+          <span class="n-date">07-20</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 贰 · 数据展示 -->
+  <section class="section-block" id="data">
+    <header class="section-header">
+      <div class="num">贰</div>
+      <div class="title">数据展示</div>
+      <div class="tag">独家</div>
+    </header>
+    <div class="section-body">
+      <div class="warning-banner">
+        <span class="warn-icon">⚠️</span>
+        <div class="warn-text">
+          <div class="warn-title">★ 独家软件 · 严禁倒卖 ★</div>
+          <div class="warn-desc">本平台所有软件均为云泽独家研发，受法律严格保护，未经授权禁止传播、倒卖、二次分发</div>
+        </div>
+        <span class="warn-stamp">禁止倒卖</span>
+      </div>
+      <div class="data-horizontal">
+        <div class="data-card-h">
+          <span class="d-icon">📦</span>
+          <div class="d-info"><div class="d-value">12</div><div class="d-label">独家软件数量</div></div>
+        </div>
+        <div class="data-card-h">
+          <span class="d-icon">🔒</span>
+          <div class="d-info"><div class="d-value">100%</div><div class="d-label">正版加密保护</div></div>
+        </div>
+        <div class="data-card-h">
+          <span class="d-icon">👤</span>
+          <div class="d-info"><div class="d-value">1</div><div class="d-label">授权持有者</div></div>
+        </div>
+        <div class="data-card-h">
+          <span class="d-icon">⚡</span>
+          <div class="d-info"><div class="d-value">24/7</div><div class="d-label">独家维护支持</div></div>
+        </div>
+      </div>
+      <div class="soft-scroll">
+        <div class="soft-chip"><span class="sc-name">云泽测试引擎</span><span class="sc-tag">独家</span><span class="sc-ver">v3.0.1</span><span class="sc-lock">🔐锁定</span></div>
+        <div class="soft-chip"><span class="sc-name">云泽压力测试</span><span class="sc-tag">独家</span><span class="sc-ver">v2.4.0</span><span class="sc-lock">🔐锁定</span></div>
+        <div class="soft-chip"><span class="sc-name">云泽安全检测</span><span class="sc-tag">独家</span><span class="sc-ver">v2.1.3</span><span class="sc-lock">🔐锁定</span></div>
+        <div class="soft-chip"><span class="sc-name">云泽AI诊断</span><span class="sc-tag">独家</span><span class="sc-ver">v1.0.0</span><span class="sc-lock">🔐锁定</span></div>
+        <div class="soft-chip"><span class="sc-name">云泽漏洞扫描</span><span class="sc-tag">独家</span><span class="sc-ver">v1.5.2</span><span class="sc-lock">🔐锁定</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 叁 · 档案记录 -->
+  <section class="section-block" id="archive">
+    <header class="section-header">
+      <div class="num">叁</div>
+      <div class="title">档案记录</div>
+      <div class="tag">联系方式</div>
+    </header>
+    <div class="section-body">
+      <div class="contact-horizontal">
+        <div class="contact-main-h">
+          <span class="cm-emoji">📭</span>
+          <div class="cm-info">
+            <div class="cm-label">▎ 唯一联系邮箱</div>
+            <div class="cm-value"><a href="mailto:zy816520a@Outlook.com">zy816520a@Outlook.com</a></div>
+          </div>
+          <span class="cm-tag">✅ 官方认证</span>
+        </div>
+      </div>
+      <div class="contact-chips">
+        <div class="contact-chip"><span class="cc-emoji">📧</span><span class="cc-label">邮箱：</span><span class="cc-val gold">zy816520a@Outlook.com</span></div>
+        <div class="contact-chip"><span class="cc-emoji">🔒</span><span class="cc-label">加密：</span><span class="cc-val">PGP 支持</span></div>
+        <div class="contact-chip"><span class="cc-emoji">⏰</span><span class="cc-label">时效：</span><span class="cc-val">24小时内</span></div>
+        <div class="contact-chip"><span class="cc-emoji">🌐</span><span class="cc-label">范围：</span><span class="cc-val">全球可用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 伍 · 云服务器（新增） -->
+  <section class="section-block" id="server">
+    <header class="section-header">
+      <div class="num">伍</div>
+      <div class="title">云服务器</div>
+      <div class="tag">在线</div>
+    </header>
+    <div class="section-body">
+      <div class="server-grid">
+
+        <div class="server-card">
+          <div class="sc-header">
+            <div class="sc-icon">🖥️</div>
+            <div>
+              <div class="sc-name">主节点 · PRIMARY</div>
+              <div class="sc-status"><span class="dot"></span>运行中</div>
+            </div>
+          </div>
+          <div class="server-specs">
+            <div class="spec-item"><span>CPU</span><span class="spec-val">8 核</span></div>
+            <div class="spec-item"><span>内存</span><span class="spec-val">32 GB</span></div>
+            <div class="spec-item"><span>硬盘</span><span class="spec-val">500 GB SSD</span></div>
+            <div class="spec-item"><span>带宽</span><span class="spec-val">100 Mbps</span></div>
+            <div class="spec-item"><span>系统</span><span class="spec-val">Linux</span></div>
+            <div class="spec-item"><span>负载</span><span class="spec-val">23%</span></div>
+          </div>
+          <div class="sc-ip">IP：192.168.1.100 · 端口 22/443</div>
+        </div>
+
+        <div class="server-card">
+          <div class="sc-header">
+            <div class="sc-icon">🖥️</div>
+            <div>
+              <div class="sc-name">备节点 · BACKUP</div>
+              <div class="sc-status"><span class="dot"></span>运行中</div>
+            </div>
+          </div>
+          <div class="server-specs">
+            <div class="spec-item"><span>CPU</span><span class="spec-val">4 核</span></div>
+            <div class="spec-item"><span>内存</span><span class="spec-val">16 GB</span></div>
+            <div class="spec-item"><span>硬盘</span><span class="spec-val">250 GB SSD</span></div>
+            <div class="spec-item"><span>带宽</span><span class="spec-val">50 Mbps</span></div>
+            <div class="spec-item"><span>系统</span><span class="spec-val">Linux</span></div>
+            <div class="spec-item"><span>负载</span><span class="spec-val">12%</span></div>
+          </div>
+          <div class="sc-ip">IP：192.168.1.101 · 端口 22/443</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 肆 · 扩展模块 -->
+  <section class="section-block" id="contact">
+    <header class="section-header">
+      <div class="num">肆</div>
+      <div class="title">扩展模块</div>
+      <div class="tag">上传通道</div>
+    </header>
+    <div class="section-body">
+      <div class="upload-area">
+        <div class="upload-icon">📤</div>
+        <div class="upload-title">扩展模块 · 上传通道</div>
+        <div class="upload-desc">请联系 <a href="mailto:zy816520a@Outlook.com" style="color:#ffd700;">zy816520a@Outlook.com</a> 上传文件</div>
+        <a class="upload-btn" href="mailto:zy816520a@Outlook.com?subject=文件上传">📎 点击发送邮件</a>
+      </div>
+      <div class="contact-chips" style="margin-top:10px;">
+        <div class="contact-chip"><span class="cc-emoji">📋</span><span class="cc-label">说明：</span><span class="cc-val">请将文件发送至上方邮箱</span></div>
+        <div class="contact-chip"><span class="cc-emoji">🔒</span><span class="cc-label">加密：</span><span class="cc-val">支持加密附件</span></div>
+        <div class="contact-chip"><span class="cc-emoji">⏰</span><span class="cc-label">时效：</span><span class="cc-val">24h 内处理</span></div>
+        <div class="contact-chip"><span class="cc-emoji">✅</span><span class="cc-label">状态：</span><span class="cc-val gold">通道开放中</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 底部 -->
+<footer class="footer">
+  <div class="footer-logo">★ YUNZE · CLOUD ★</div>
+  <div class="footer-links">
+    <a href="javascript:void(0)" data-modal="about">关于我们</a>
+    <a href="javascript:void(0)" data-modal="legal">法律法规</a>
+    <a href="javascript:void(0)" data-modal="privacy">隐私政策</a>
+    <a href="javascript:void(0)" data-modal="disclaimer">免责声明</a>
+    <a href="javascript:void(0)" data-modal="contact">联系方式</a>
+  </div>
+  <div class="footer-copy">© 2025 云泽科技（中国香港）有限公司 · 注册地：中国香港</div>
+  <div class="footer-copy" style="margin-top:4px;">联系电话：7891917813 · 邮箱：zy816520a@Outlook.com · 测试版本</div>
+</footer>
+
+<!-- ========== 弹窗 Modal ========== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="m-title" id="modalTitle">关于我们</div>
+      <button class="m-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script id="modalData" type="application/json">
+{
+  "about": {
+    "title": "关于我们",
+    "sections": [
+      { "h3": "▎ 公司简介", "p": ["云泽科技（中国香港）有限公司是一家专注于软件研发与信息安全的技术型企业，致力于为授权用户提供高性能、高安全性的独家测试工具与云服务平台。", "公司核心产品涵盖测试引擎、压力测试、安全检测、AI智能诊断及漏洞扫描等多个领域，广泛应用于企业级质量保障与安全审计场景。"] },
+      { "h3": "▎ 核心业务", "p": ["独家软件研发与授权分发、云端测试服务部署、企业级安全检测方案定制、AI驱动的系统诊断与优化建议。"], "grid": [["软件研发","5+ 产品线"],["云服务","24/7 在线"],["安全检测","企业级"],["AI 诊断","智能驱动"]] },
+      { "h3": "▎ 企业理念", "p": ["技术创新 · 品质至上 · 安全可靠 · 用户至上"] }
+    ]
+  },
+  "legal": {
+    "title": "法律法规",
+    "sections": [
+      { "h3": "▎ 适用法律", "p": ["本平台及所有相关服务均受中华人民共和国香港特别行政区法律管辖。用户使用本平台即视为接受并同意遵守所在地法律法规及本平台相关条款。"] },
+      { "h3": "▎ 知识产权声明", "p": ["本平台所有软件产品、技术文档、品牌标识（包括但不限于「云泽」商标、盾牌徽章、YZ 标志）均为云泽科技（中国香港）有限公司独家所有。"], "warn": "未经书面授权，严禁复制、传播、倒卖、逆向工程或用于商业用途。违者将依法追究法律责任。" },
+      { "h3": "▎ 用户义务", "p": ["用户不得利用本平台从事任何违法活动，包括但不限于：网络攻击、数据窃取、恶意传播、侵犯他人隐私等行为。用户须妥善保管授权账号及密钥。"] },
+      { "h3": "▎ 免责声明", "p": ["本平台所有软件及服务均按「现状」提供，云泽科技不对软件的适用性、安全性作任何明示或暗示的保证。因不可抗力导致的服务中断，云泽科技不承担赔偿责任。"] }
+    ]
+  },
+  "privacy": {
+    "title": "隐私政策",
+    "sections": [
+      { "h3": "▎ 信息收集", "p": ["云泽科技仅收集为提供服务所必需的最少信息。我们<span class='hl'>不收集</span>用户的个人敏感信息（如身份证号、银行卡号、生物识别数据等），除非获得用户的明确书面授权。"] },
+      { "h3": "▎ 信息使用", "p": ["收集的信息仅用于：服务正常运行与维护、软件授权验证、安全漏洞检测与修复、产品功能优化。我们<span class='hl'>不会</span>将用户信息出售、出租或转让给任何第三方。"] },
+      { "h3": "▎ 数据存储与安全", "p": ["所有用户数据均存储于加密服务器中，采用 TLS 1.3 传输加密、AES-256 存储加密等多层安全机制。服务器部署于受物理安全保护的机房，配备 24/7 监控与入侵检测系统。"] },
+      { "h3": "▎ 用户权利", "p": ["用户有权随时查询、更正、删除其个人数据。如需行使上述权利，请通过官方邮箱 <span class='hl'>zy816520a@Outlook.com</span> 联系我们，我们将在 24 小时内响应。用户亦可随时注销账号，注销后所有关联数据将在 30 天内彻底清除。"] },
+      { "h3": "▎ Cookie 与追踪", "p": ["本平台仅使用必要的功能性 Cookie（如会话保持、安全验证），不使用第三方追踪 Cookie 或广告 Cookie。用户可通过浏览器设置拒绝 Cookie。"] }
+    ]
+  },
+  "disclaimer": {
+    "title": "免责声明",
+    "sections": [
+      { "h3": "▎ 服务性质", "p": ["云泽科技提供的所有软件及云服务均按「现状」提供（AS IS），不附带任何形式的明示或暗示担保。用户应在充分测试后决定是否在生产环境使用本平台服务。"], "warn": "⚠️ 本平台软件为测试工具，仅限授权用户在合法授权范围内使用。严禁用于未授权的安全测试、渗透攻击、数据窃取等违法行为。用户须自行承担使用本软件的一切法律后果。" },
+      { "h3": "▎ 责任限制", "p": ["在任何情况下，云泽科技均不对因使用或无法使用本平台服务而产生的间接损失、附带损失、特殊损失或后果性损失承担责任。云泽科技的最大累计赔偿责任不超过用户实际支付的服务费用总额。"] },
+      { "h3": "▎ 不可抗力", "p": ["因不可抗力事件（包括但不限于：自然灾害、战争、网络攻击、政府行为、电力中断等）导致的服务中断或数据损失，云泽科技不承担赔偿责任。"] },
+      { "h3": "▎ 条款修改", "p": ["云泽科技保留随时修改本免责声明的权利。修改后的条款将在本页面发布后立即生效。用户继续使用本平台服务即视为接受修改后的条款。"] }
+    ]
+  },
+  "contact": {
+    "title": "联系方式",
+    "sections": [
+      { "h3": "▎ 官方联系渠道", "p": ["请通过以下任一渠道与我们取得联系，我们将在 24 小时内回复。"], "grid": [["联系电话","7891917813"],["电子邮箱","zy816520a@Outlook.com"],["注册地址","中国香港"],["服务范围","全球可用"]], "gridGold": [false, true, false, false] },
+      { "h3": "▎ 服务时间", "p": ["邮件回复：24 小时内 · 技术支持：7×24 小时 · 加密通信：PGP 支持 · 工单处理：工作日 48h"] },
+      { "h3": "▎ 合作与商务", "p": ["如需软件授权、批量采购、定制开发或企业级合作，请发送邮件至 <span class='hl'>zy816520a@Outlook.com</span>，邮件主题注明「商务合作」。"] }
+    ]
+  }
+}
+</script>
+
+<!-- 导航交互脚本 -->
+<script>
+(function() {
+  var navLinks = document.querySelectorAll('.nav-bar a');
+  var sectionIds = ['top', 'notice', 'data', 'archive', 'server', 'contact'];
+  var sections = [];
+  sectionIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) sections.push(el);
+  });
+
+  // 点击导航：平滑滚动
+  navLinks.forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var href = this.getAttribute('href');
+      if (href && href.charAt(0) === '#') {
+        var targetId = href.substring(1) || 'top';
+        var target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          if (typeof target.scrollIntoView === 'function') {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            var top = target.getBoundingClientRect().top + window.scrollY - 56;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+          navLinks.forEach(function(l) { l.classList.remove('active'); });
+          this.classList.add('active');
+          history.replaceState(null, '', '#' + targetId);
+        }
+      }
+    });
+  });
+
+  // 滚动监听：自动高亮当前区块
+  function onScroll() {
+    var scrollPos = window.scrollY + 80;
+    var current = sections[0] || null;
+    sections.forEach(function(sec) {
+      if (sec.offsetTop <= scrollPos) { current = sec; }
+    });
+    if (current) {
+      navLinks.forEach(function(link) {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current.id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('load', onScroll);
+  onScroll();
+})();
+
+/* ========== Modal 弹窗逻辑 ========== */
+(function() {
+  var overlay = document.getElementById('modalOverlay');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+  var dataScript = document.getElementById('modalData');
+  var modalData = JSON.parse(dataScript.textContent);
+
+  // 点击底部链接 → 打开弹窗
+  document.querySelectorAll('a[data-modal]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var key = this.getAttribute('data-modal');
+      var data = modalData[key];
+      if (!data) return;
+
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = '';
+
+      data.sections.forEach(function(sec) {
+        var wrap = document.createElement('div');
+        wrap.className = 'm-section';
+
+        var h = document.createElement('h3');
+        h.textContent = sec['h3'];
+        wrap.appendChild(h);
+
+        // 普通段落
+        (sec.p || []).forEach(function(txt) {
+          var p = document.createElement('p');
+          p.innerHTML = txt;
+          wrap.appendChild(p);
+        });
+
+        // 警告文字
+        if (sec.warn) {
+          var w = document.createElement('p');
+          w.className = 'warn';
+          w.textContent = sec.warn;
+          wrap.appendChild(w);
+        }
+
+        // 网格卡片
+        if (sec.grid) {
+          var grid = document.createElement('div');
+          grid.className = 'm-grid';
+          sec.grid.forEach(function(item, i) {
+            var card = document.createElement('div');
+            card.className = 'm-card';
+            var isGold = sec.gridGold && sec.gridGold[i];
+            card.innerHTML = '<div class="ml">' + item[0] + '</div><div class="mv' + (isGold ? ' g' : '') + '">' + item[1] + '</div>';
+            grid.appendChild(card);
+          });
+          wrap.appendChild(grid);
+        }
+
+        modalBody.appendChild(wrap);
+      });
+
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  // 关闭弹窗
+  function closeModal() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  modalClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+
+</body>
+</html>
